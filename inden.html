@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MTSK Sürücü Kursu - Ehliyet ve yolunuzun başlangıcı</title>
+    <style>
+        /* GENEL AYARLAR */
+        :root {
+            --primary-orange: #ff6600;
+            --dark-orange: #e65c00;
+            --black: #111111;
+            --white: #ffffff;
+            --gray: #f4f4f4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--white);
+            color: var(--black);
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* HEADER & NAV */
+        header {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid var(--primary-orange);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-orange);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary-orange);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .hero span {
+            color: var(--primary-orange);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+
+        .btn {
+            background-color: var(--primary-orange);
+            color: var(--white);
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background-color: var(--dark-orange);
+        }
+
+        /* KURSLAR & FİYATLAR */
+        .courses {
+            padding: 4rem 5%;
+            background-color: var(--gray);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2rem;
+            color: var(--black);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 60px;
+            height: 4px;
+            background-color: var(--primary-orange);
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .course-card {
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            border-top: 5px solid var(--primary-orange);
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-header {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .card-header h3 {
+            font-size: 1.5rem;
+            color: var(--primary-orange);
+        }
+
+        .card-body {
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .price {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--black);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .feature-list li {
+            margin-bottom: 10px;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        /* İLETİŞİM */
+        .contact {
+            padding: 4rem 5%;
+            background-color: var(--black);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .contact-item h4 {
+            color: var(--primary-orange);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .contact-item p, .contact-item a {
+            font-size: 1.1rem;
+            color: #ddd;
+        }
+        
+        .contact-item a:hover {
+            color: var(--primary-orange);
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #000;
+            color: #555;
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.8rem;
+            border-top: 1px solid #333;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            nav { display: none; } /* Mobil menü basitlik için gizlenmiştir, gerçek projede hamburger menu eklenir */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">MTSK SÜRÜCÜ KURSU</div>
+        <nav>
+            <ul>
+                <li><a href="#home">Ana Sayfa</a></li>
+                <li><a href="#courses">Kurslar</a></li>
+                <li><a href="#contact">İletişim</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+        <h1>Hayalindeki Ehliyete <br> <span>Adım Adım</span></h1>
+        <p> Profesyonel eğitmen kadrosu ve modern araç filomuzla sürücü belgeniz için hemen başvurun. Güvenli ve konforlu eğitim sizi bekliyor.</p>
+        <a href="#courses" class="btn">Kursları İncele</a>
+    </section>
+
+    <!-- KURSLAR / FİYATLAR -->
+    <section id="courses" class="courses">
+        <h2 class="section-title">Ehliyet Sınıfları ve Fiyat Listesi</h2>
+        <div class="course-grid">
+            
+            <!-- B SINIFI (MANUEL) -->
+            <div class="course-card">
+                <div class="card-header">
+                    <h3>B Sınıfı (Manuel)</h3>
+                </div>
+                <div class="card-body">
+                    <span class="price">20.000 TL</span>
+                    <ul class="feature-list">
+                        <li>✅ 12 Ders Saati</li>
+                        <li>✅ Trafik Adabı Dersi</li>
+                        <li>✅ Araç kullanma dersi</li>
+                        <li>✅ Resmi sınavlar dahil</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- B SINIFI (OTOMATİK) -->
+            <div class="course-card">
+                <div class="card-header">
+                    <h3>B Sınıfı (Otomatik)</h3>
+                </div>
+                <div class="card-body">
+                    <span class="price">22.000 TL</span>
+                    <ul class="feature-list">
+                        <li>✅ 12 Ders Saati</li>
+                        <li>✅ Otomatik Vites Eğitimi</li>
+                        <li>✅ Trafik Adabı Dersi</li>
+                        <li>✅ Sınav Ücretleri Dahil</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- A1 SINIFI -->
+            <div class="course
